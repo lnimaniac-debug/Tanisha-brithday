@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff8fc5">
+<title>Happy Birthday, Tanisha! 🎂</title>
+<style>
+:root{--pink:#ff75b5;--purple:#9b79ff;--yellow:#ffe58a;--ink:#573c68}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(145deg,#fff0f7,#f4efff 55%,#fff8df);min-height:100vh;overflow-x:hidden}
+main{width:min(760px,92%);margin:auto;padding:38px 0 60px;text-align:center;position:relative;z-index:1}
+.pill{display:inline-block;padding:8px 15px;border-radius:99px;background:#fff9;border:1px solid #fff;font-size:.85rem}
+h1{font-size:clamp(2.6rem,9vw,5.4rem);line-height:1.02;margin:22px 0 12px;color:#e94f9e;text-shadow:3px 4px 0 #fff}
+.sub{font-size:1.1rem;line-height:1.6;margin:0 auto 25px;max-width:540px}
+.card{background:#ffffffc9;border:2px solid white;border-radius:30px;padding:26px 20px;box-shadow:0 18px 50px #b88ac533;backdrop-filter:blur(8px)}
+.cake{font-size:5rem;filter:drop-shadow(0 8px 8px #d89ab655);margin:5px}
+button{border:0;border-radius:99px;padding:14px 23px;background:linear-gradient(100deg,var(--pink),var(--purple));color:white;font-weight:800;font-size:1rem;box-shadow:0 8px 20px #b67bb855;cursor:pointer}
+button:active{transform:scale(.97)}
+.hidden{display:none}.message{font-size:1.05rem;line-height:1.85;margin:20px auto 0;max-width:570px}
+.gift{font-size:4.5rem;animation:bob 1.8s ease-in-out infinite}
+footer{margin-top:26px;font-size:.85rem;opacity:.7}
+.spark{position:fixed;top:-30px;pointer-events:none;animation:fall linear forwards;z-index:0}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+@keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}
+.small{font-size:.9rem;opacity:.75;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <span class="pill">🌷 A little surprise just for you 🌷</span>
+  <h1>Happy Birthday,<br>Tanisha! 💖</h1>
+  <p class="sub">Today is all about you. Sending you a pocketful of sunshine, smiles and a little extra magic!</p>
+  <section class="card">
+    <div class="cake" aria-label="birthday cake">🎂</div>
+    <h2>Make a wish! ✨</h2>
+    <p class="small">Your birthday surprise is waiting inside...</p>
+    <button id="open">Open your surprise 🎁</button>
+    <div id="surprise" class="hidden">
+      <div class="gift">🎀💝🎀</div>
+      <h2>For someone special 🌸</h2>
+      <p class="message">Tanisha, may your day be filled with the kind of happiness that stays long after the candles are out. Keep smiling, keep shining, and never stop being wonderfully you. May this new year bring you beautiful memories, exciting little adventures and countless reasons to smile. 💗<br><br><strong>Have the sweetest birthday ever! 🥳</strong></p>
+      <p style="font-size:2rem;margin-bottom:0">🌈 🧁 💐 🎈</p>
+    </div>
+  </section>
+  <footer>Made with 💗 just for Tanisha</footer>
+</main>
+<script>
+const btn=document.getElementById('open'), surprise=document.getElementById('surprise');
+btn.addEventListener('click',()=>{surprise.classList.remove('hidden');btn.textContent='Surprise opened! 💖';btn.disabled=true;});
+const symbols=['💗','✨','🌸','🎀','⭐','💖'];
+function sparkle(){const el=document.createElement('span');el.className='spark';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=Math.random()*100+'vw';el.style.fontSize=(14+Math.random()*18)+'px';el.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),11000)}
+setInterval(sparkle,650);
+</script>
+</body>
+</html>
